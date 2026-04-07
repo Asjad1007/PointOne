@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PointOne — Revenue Safety Nudge</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: transparent; overflow: hidden; user-select: none; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      width: 100vw; height: 100vh;
+    }
+
+    .alert-card {
+      width: 400px; padding: 32px;
+      background: rgba(14, 12, 24, 0.94);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      border-radius: 20px;
+      backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.12), 0 16px 48px rgba(0,0,0,0.5);
+      text-align: center;
+      animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .alert-icon {
+      width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 16px;
+      background: rgba(139, 92, 246, 0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      animation: ring 1.5s ease-in-out infinite;
+    }
+    @keyframes ring {
+      0%, 100% { transform: rotate(0); }
+      15% { transform: rotate(12deg); }
+      30% { transform: rotate(-10deg); }
+      45% { transform: rotate(6deg); }
+      60% { transform: rotate(0); }
+    }
+
+    h2 {
+      font-size: 17px; font-weight: 700; color: #f0eef8;
+      margin-bottom: 6px; letter-spacing: -0.2px;
+    }
+    .subtitle {
+      font-size: 13px; color: #8b89a0; line-height: 1.5; margin-bottom: 24px;
+    }
+    .elapsed-badge {
+      display: inline-block; padding: 4px 14px;
+      background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(139,92,246,0.2);
+      border-radius: 20px; font-size: 13px; font-weight: 600;
+      color: #A78BFA; margin-bottom: 20px; font-variant-numeric: tabular-nums;
+    }
+
+    .btn-row { display: flex; gap: 10px; }
+    .btn {
+      flex: 1; padding: 12px 0; border-radius: 12px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      border: none; transition: all 0.2s;
+    }
+    .btn-resume {
+      background: rgba(16, 185, 129, 0.15); color: #34D399;
+      border: 1px solid rgba(16,185,129,0.25);
+    }
+    .btn-resume:hover { background: rgba(16, 185, 129, 0.3); }
+    .btn-snooze {
+      background: rgba(139, 92, 246, 0.15); color: #A78BFA;
+      border: 1px solid rgba(139,92,246,0.25);
+    }
+    .btn-snooze:hover { background: rgba(139, 92, 246, 0.3); }
+  </style>
+</head>
+<body>
+  <div class="alert-card">
+    <div class="alert-icon">🔔</div>
+    <h2>Privacy Mode — Time's Up</h2>
+    <p class="subtitle">You've been in private mode for<br>an extended period. Resume tracking?</p>
+    <div class="elapsed-badge" id="elapsed">60 min in privacy</div>
+    <div class="btn-row">
+      <button class="btn btn-resume" id="resumeBtn">Resume Tracking</button>
+      <button class="btn btn-snooze" id="snoozeBtn">Snooze 30 min</button>
+    </div>
+  </div>
+
+  <script>
+    const elapsedEl = document.getElementById('elapsed');
+
+    window.engine.onNudgeData((data) => {
+      elapsedEl.textContent = `${data.totalPrivacyMin} min in privacy`;
+    });
+
+    document.getElementById('resumeBtn').addEventListener('click', () => {
+      window.engine.nudgeResponse('resume');
+    });
+    document.getElementById('snoozeBtn').addEventListener('click', () => {
+      window.engine.nudgeResponse('snooze');
+    });
+  </script>
+</body>
+</html>
