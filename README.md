@@ -53,9 +53,21 @@ This creates two failure modes:
 1. **No kill-switch** → The firm violates privilege and faces malpractice exposure.
 2. **Manual pause with no reminder** → A partner billing $800/hr forgets to resume. Two hours of forgotten tracking = $1,600 in lost revenue. Across a 200-attorney firm, annualized leakage exceeds **$2M**.
 
-## The Solution
+## The Solution: The "Revenue Safety Nudge"
 
-PointOne ships a **deterministic two-state privacy automaton** with a desktop overlay. Monitoring runs continuously by default. When a lawyer needs to go dark, they flip a single toggle — every data-ingestion process halts atomically. A background countdown ensures they don't forget to resume.
+A standard pause toggle is fundamentally flawed—human memory is fallible, especially during deep legal work. If a lawyer relies entirely on their memory to turn tracking back on, they will inevitably forget, bleeding revenue for the rest of the day.
+
+PointOne can solve this by pairing a **deterministic privacy automaton** with an automated **Revenue Safety Nudge**.
+
+Monitoring runs continuously by default. When a lawyer needs to go dark, they flip a single "Hard Kill" toggle. Every data-ingestion process halts atomically. But instead of leaving it to chance, a background countdown starts immediately. 
+
+After 60 minutes, the system proactively disrupts the "forgotten toggle" state and nudges the lawyer:
+
+**Why this is a game-changer for law firms:**
+- **Builds Trust with AI-Skeptical Lawyers:** Many lawyers are inherently distrustful of "always-on" AI monitoring, frequently expressing concerns (on Reddit and software reviews) about sensitive client data leakage. Giving them a genuine, absolute "Hard Kill" switch reassures them they have sovereign control over their privacy when they need it most.
+- **Zero Malpractice Exposure:** Instantly fulfills ABA ethical obligations with an ironclad, undeniable kill-switch.
+- **Mathematically Capped Leakage:** By forcing a prompt after 60 minutes, the firm's maximum "forgotten tracking" time is strictly capped. You never lose a half-day of billable tracking just because a partner took a phone call and forgot to flip a switch back.
+- **Respects Autonomy:** The snooze feature means we never forcefully resume tracking on a lawyer who is *actually* still in a privileged session—we just gently verify they haven't forgotten.
 
 ```
 ┌──────────┐  toggle on   ┌─────────────────────┐
