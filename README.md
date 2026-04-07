@@ -61,7 +61,7 @@ PointOne ships a **deterministic two-state privacy automaton** with a desktop ov
 ┌──────────┐  toggle on   ┌─────────────────────┐
 │  ACTIVE  │ ───────────► │  SOVEREIGN_PRIVACY  │
 │          │ ◄─────────── │                     │
-└──────────┘  toggle off   └─────────────────────┘
+└──────────┘  toggle off  └─────────────────────┘
                                   │
                                   ├─ All capture HALTED
                                   ├─ 60-min countdown ARMED
